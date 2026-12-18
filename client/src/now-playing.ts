@@ -1,6 +1,6 @@
-document.addEventListener("DOMContentLoaded", getUsers)
+document.addEventListener("DOMContentLoaded", getSpotify)
 
-async function getUsers() {
+async function getSpotify() {
   const URL = "https://br-blue-river-behwhd19-nowplaying.compute.c-9.us-east-2.aws.neon.tech/";
 
   try {
