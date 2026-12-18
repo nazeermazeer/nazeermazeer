@@ -1,6 +1,7 @@
 "use strict";
-document.addEventListener("DOMContentLoaded", getUsers);
-async function getUsers() {
+document.addEventListener("DOMContentLoaded", setSpotify);
+const title = document.getElementById("title");
+async function getSpotify() {
     const URL = "https://br-blue-river-behwhd19-nowplaying.compute.c-9.us-east-2.aws.neon.tech/";
     try {
         const response = await fetch(URL, {
@@ -18,5 +19,11 @@ async function getUsers() {
     }
     catch (error) {
         console.error("failed to fetch now playing:", error);
+    }
+}
+async function setSpotify() {
+    const spotify = await getSpotify();
+    if (title) {
+        title.textContent = spotify.title;
     }
 }
