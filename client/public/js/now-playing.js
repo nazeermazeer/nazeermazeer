@@ -1,4 +1,5 @@
 "use strict";
+document.addEventListener("DOMContentLoaded", getUsers);
 async function getUsers() {
     const URL = "https://br-blue-river-behwhd19-nowplaying.compute.c-9.us-east-2.aws.neon.tech/";
     try {
