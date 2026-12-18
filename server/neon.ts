@@ -17,4 +17,11 @@ export default defineConfig({
     // Existing branch: no changes
     return {};
   },
+
+  functions: {
+    'nowplaying': {
+      name: 'Now Playing',
+      source: './functions/nowplaying.ts',
+    },
+  },
 });
