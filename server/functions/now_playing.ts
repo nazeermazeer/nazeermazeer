@@ -1,7 +1,6 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
-
 dotenv.config({ path: '.env.local' });
 dotenv.config({ path: 'server/.env.local' });
 dotenv.config();
@@ -10,6 +9,27 @@ const app = express();
 app.use(cors());
 
 const { SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN } = process.env;
+
+type Track = {
+  isPlaying: boolean;
+  title: string;
+  artist: string;
+  album: string;
+  albumImageUrl?: string;
+  songUrl: string;
+};
+
+// Keep the most recent track so a pause/stop does not erase the last song.
+// This lasts for the lifetime of this server process.
+let lastTrack: Track | null = null;
+
+function stoppedResponse(res: express.Response) {
+  if (!lastTrack) {
+    return res.json({ isPlaying: false });
+  }
+
+  return res.json({ ...lastTrack, isPlaying: false });
+}
 
 function missingSpotifyConfig() {
   return [
@@ -57,7 +77,7 @@ app.get('/api/now-playing', async (req, res) => {
     });
 
     if (response.status === 204) {
-      return res.json({ isPlaying: false });
+      return stoppedResponse(res);
     }
 
     if (!response.ok) {
@@ -67,19 +87,21 @@ app.get('/api/now-playing', async (req, res) => {
 
     const song = await response.json();
     if (!song?.item) {
-      return res.json({ isPlaying: false });
+      return stoppedResponse(res);
     }
 
     res.setHeader('Cache-Control', 'public, s-maxage=30, stale-while-revalidate=15');
 
-    return res.json({
+    lastTrack = {
       isPlaying: song.is_playing,
       title: song.item.name,
       artist: song.item.artists.map((a: { name: string }) => a.name).join(', '),
       album: song.item.album.name,
       albumImageUrl: song.item.album.images[0]?.url,
       songUrl: song.item.external_urls.spotify,
-    });
+    };
+
+    return res.json(lastTrack);
   } catch (error) {
     console.error('Failed to fetch Spotify track:', error);
     return res.status(502).json({
