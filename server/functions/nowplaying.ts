@@ -40,16 +40,6 @@ function stoppedResponse() {
   );
 }
 
-function missingSpotifyConfig() {
-  return [
-    ['SPOTIFY_CLIENT_ID', process.env.SPOTIFY_CLIENT_ID],
-    ['SPOTIFY_CLIENT_SECRET', process.env.SPOTIFY_CLIENT_SECRET],
-    ['SPOTIFY_REFRESH_TOKEN', process.env.SPOTIFY_REFRESH_TOKEN],
-  ]
-    .filter(([, value]) => !value)
-    .map(([name]) => name);
-}
-
 async function getAccessToken() {
   const clientId = process.env.SPOTIFY_CLIENT_ID;
   const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
@@ -88,7 +78,12 @@ export default async function nowplaying(request: Request): Promise<Response> {
   }
 
   try {
-    const missingConfig = missingSpotifyConfig();
+    const missingConfig = [
+        ['SPOTIFY_CLIENT_ID', process.env.SPOTIFY_CLIENT_ID],
+        ['SPOTIFY_CLIENT_SECRET', process.env.SPOTIFY_CLIENT_SECRET],
+        ['SPOTIFY_REFRESH_TOKEN', process.env.SPOTIFY_REFRESH_TOKEN],
+    ].filter(([, value]) => !value).map(([name]) => name);
+
     if (missingConfig.length > 0) {
       throw new Error(`Missing Spotify configuration: ${missingConfig.join(', ')}`);
     }
