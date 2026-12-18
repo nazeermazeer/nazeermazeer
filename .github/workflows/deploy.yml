@@ -1,7 +1,7 @@
 name: github pages deployment
 on:
   push:
-    branches: ["feat/v1"]
+    branches: ["main"]
 permissions:
   contents: read
   pages: write
