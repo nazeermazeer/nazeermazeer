@@ -1,14 +1,8 @@
-import express from 'express';
-import cors from 'cors';
 import dotenv from 'dotenv';
+
 dotenv.config({ path: '.env.local' });
 dotenv.config({ path: 'server/.env.local' });
 dotenv.config();
-
-const app = express();
-app.use(cors());
-
-const { SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN } = process.env;
 
 type Track = {
   isPlaying: boolean;
@@ -19,30 +13,49 @@ type Track = {
   songUrl: string;
 };
 
-// Keep the most recent track so a pause/stop does not erase the last song.
-// This lasts for the lifetime of this server process.
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Methods': 'GET, OPTIONS',
+};
+
 let lastTrack: Track | null = null;
 
-function stoppedResponse(res: express.Response) {
-  if (!lastTrack) {
-    return res.json({ isPlaying: false });
-  }
+function jsonResponse(body: unknown, status = 200, extraHeaders: Record<string, string> = {}) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      ...corsHeaders,
+      'Content-Type': 'application/json',
+      ...extraHeaders,
+    },
+  });
+}
 
-  return res.json({ ...lastTrack, isPlaying: false });
+function stoppedResponse() {
+  return jsonResponse(
+    lastTrack ? { ...lastTrack, isPlaying: false } : { isPlaying: false },
+    200,
+    { 'Cache-Control': 'public, s-maxage=30, stale-while-revalidate=15' },
+  );
 }
 
 function missingSpotifyConfig() {
   return [
-    ['SPOTIFY_CLIENT_ID', SPOTIFY_CLIENT_ID],
-    ['SPOTIFY_CLIENT_SECRET', SPOTIFY_CLIENT_SECRET],
-    ['SPOTIFY_REFRESH_TOKEN', SPOTIFY_REFRESH_TOKEN],
+    ['SPOTIFY_CLIENT_ID', process.env.SPOTIFY_CLIENT_ID],
+    ['SPOTIFY_CLIENT_SECRET', process.env.SPOTIFY_CLIENT_SECRET],
+    ['SPOTIFY_REFRESH_TOKEN', process.env.SPOTIFY_REFRESH_TOKEN],
   ]
     .filter(([, value]) => !value)
     .map(([name]) => name);
 }
 
 async function getAccessToken() {
-  const basicAuth = Buffer.from(`${SPOTIFY_CLIENT_ID}:${SPOTIFY_CLIENT_SECRET}`).toString('base64');
+  const clientId = process.env.SPOTIFY_CLIENT_ID;
+  const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
+  const refreshToken = process.env.SPOTIFY_REFRESH_TOKEN;
+  const basicAuth = Buffer.from(`${clientId}:${clientSecret}`).toString('base64');
+
   const response = await fetch('https://accounts.spotify.com/api/token', {
     method: 'POST',
     headers: {
@@ -51,67 +64,71 @@ async function getAccessToken() {
     },
     body: new URLSearchParams({
       grant_type: 'refresh_token',
-      refresh_token: SPOTIFY_REFRESH_TOKEN ?? '',
+      refresh_token: refreshToken ?? '',
     }),
   });
   const data = await response.json();
 
   if (!response.ok || !data.access_token) {
-    throw new Error(`Spotify token request failed (${response.status}): ${data.error_description ?? data.error ?? 'unknown error'}`);
+    throw new Error(
+      `Spotify token request failed (${response.status}): ${data.error_description ?? data.error ?? 'unknown error'}`,
+    );
   }
 
   return data.access_token as string;
 }
 
-export default function run() {
-    app.get('/api/now-playing', async (req, res) => {
-    try {
-        const missingConfig = missingSpotifyConfig();
-        if (missingConfig.length > 0) {
-        throw new Error(`Missing Spotify configuration: ${missingConfig.join(', ')}`);
-        }
+export default async function nowplaying(request: Request): Promise<Response> {
+  if (request.method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: corsHeaders });
+  }
 
-        const accessToken = await getAccessToken();
+  if (request.method !== 'GET') {
+    return jsonResponse({ error: 'method not allowed' }, 405);
+  }
 
-        const response = await fetch('https://api.spotify.com/v1/me/player', {
-        headers: { Authorization: `Bearer ${accessToken}` },
-        });
-
-        if (response.status === 204) {
-        return stoppedResponse(res);
-        }
-
-        if (!response.ok) {
-        const errorBody = await response.text();
-        throw new Error(`Spotify playback request failed (${response.status}): ${errorBody}`);
-        }
-
-        const song = await response.json();
-        if (!song?.item) {
-        return stoppedResponse(res);
-        }
-
-        res.setHeader('Cache-Control', 'public, s-maxage=30, stale-while-revalidate=15');
-
-        lastTrack = {
-        isPlaying: song.is_playing,
-        title: song.item.name,
-        artist: song.item.artists.map((a: { name: string }) => a.name).join(', '),
-        album: song.item.album.name,
-        albumImageUrl: song.item.album.images[0]?.url,
-        songUrl: song.item.external_urls.spotify,
-        };
-
-        return res.json(lastTrack);
-    } catch (error) {
-        console.error('Failed to fetch Spotify track:', error);
-        return res.status(502).json({
-        isPlaying: false,
-        error: 'failed to fetch track',
-        });
+  try {
+    const missingConfig = missingSpotifyConfig();
+    if (missingConfig.length > 0) {
+      throw new Error(`Missing Spotify configuration: ${missingConfig.join(', ')}`);
     }
+
+    const accessToken = await getAccessToken();
+    const response = await fetch('https://api.spotify.com/v1/me/player', {
+      headers: { Authorization: `Bearer ${accessToken}` },
     });
 
-    app.listen(3000, () => console.log('now feeding current spotify listening changes'));
-}
+    if (response.status === 204) {
+      return stoppedResponse();
+    }
 
+    if (!response.ok) {
+      const errorBody = await response.text();
+      throw new Error(`Spotify playback request failed (${response.status}): ${errorBody}`);
+    }
+
+    const song = await response.json();
+    if (!song?.item) {
+      return stoppedResponse();
+    }
+
+    lastTrack = {
+      isPlaying: song.is_playing,
+      title: song.item.name,
+      artist: song.item.artists.map((artist: { name: string }) => artist.name).join(', '),
+      album: song.item.album.name,
+      albumImageUrl: song.item.album.images[0]?.url,
+      songUrl: song.item.external_urls.spotify,
+    };
+
+    return jsonResponse(lastTrack, 200, {
+      'Cache-Control': 'public, s-maxage=30, stale-while-revalidate=15',
+    });
+  } catch (error) {
+    console.error('Failed to fetch Spotify track:', error);
+    return jsonResponse(
+      { isPlaying: false, error: 'failed to fetch track' },
+      502,
+    );
+  }
+}
