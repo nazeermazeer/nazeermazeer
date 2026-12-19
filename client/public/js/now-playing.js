@@ -21,7 +21,6 @@ async function getSpotify() {
     }
 }
 async function setSpotify() {
-    console.info("updated spotify information");
     const spotify = await getSpotify();
     if (activity) {
         if (spotify.isPlaying) {
@@ -44,5 +43,5 @@ async function setSpotify() {
     if (picture) {
         picture.src = spotify.albumImageUrl;
     }
-    setTimeout(setSpotify, 10000);
+    setTimeout(setSpotify, 15000);
 }

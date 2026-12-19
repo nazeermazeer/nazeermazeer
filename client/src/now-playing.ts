@@ -52,5 +52,5 @@ async function setSpotify() {
         picture.src = spotify.albumImageUrl
     }
 
-    setTimeout(setSpotify, 10000);
+    setTimeout(setSpotify, 15000);
 }
