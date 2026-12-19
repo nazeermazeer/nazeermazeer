@@ -1,6 +1,7 @@
 "use strict";
 document.addEventListener("DOMContentLoaded", setSpotify);
 const title = document.getElementById("nowplaying-title");
+const album = document.getElementById("nowplaying-album");
 async function getSpotify() {
     const URL = "https://br-blue-river-behwhd19-nowplaying.compute.c-9.us-east-2.aws.neon.tech/";
     try {
@@ -25,5 +26,8 @@ async function setSpotify() {
     const spotify = await getSpotify();
     if (title) {
         title.textContent = spotify.title;
+    }
+    if (album) {
+        album.textContent = spotify.album;
     }
 }
