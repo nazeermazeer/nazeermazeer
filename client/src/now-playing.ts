@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", setSpotify)
 
+const activity = document.getElementById("spotify-status");
 const title = document.getElementById("spotify-title") as HTMLAnchorElement | null;
 const artist = document.getElementById("spotify-artist")
 const album = document.getElementById("spotify-album")
@@ -31,6 +32,14 @@ async function getSpotify() {
 
 async function setSpotify() {
     const spotify = await getSpotify()
+    if (activity) {
+        if (spotify.isPlaying) {
+            activity.textContent = "listening to";
+        } else {
+            activity.textContent = "was listening to";
+        }
+    }
+
     if (title) {
         title.textContent = spotify.title
         title.href = spotify.songUrl
