@@ -7,27 +7,23 @@ const album = document.getElementById("spotify-album")
 const picture = document.getElementById("spotify-pic") as HTMLImageElement | null;
 
 async function getSpotify() {
-  const URL = "https://br-blue-river-behwhd19-nowplaying.compute.c-9.us-east-2.aws.neon.tech/";
+    const URL = "https://br-blue-river-behwhd19-nowplaying.compute.c-9.us-east-2.aws.neon.tech/";
 
-  try {
-    const response = await fetch(URL, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
+    try {
+        const response = await fetch(
+            URL, {method: "GET", headers: {"Content-Type": "application/json",},
+        });
 
-    if (!response.ok) {
-      throw new Error(`HTTP error! Status: ${response.status}`);
+        if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+
+        const data = await response.json();
+        console.log(data);
+        return data;
+    } catch (error) {
+        console.error("failed to fetch now playing:", error);
     }
-
-    const data = await response.json();
-    console.log(data);
-    return data;
-
-  } catch (error) {
-    console.error("failed to fetch now playing:", error);
-  }
 }
 
 async function setSpotify() {
