@@ -1,8 +1,7 @@
-import { integer, pgTable, varchar } from "drizzle-orm/pg-core";
+import { integer, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
-export const usersTable = pgTable("users", {
-  id: integer().primaryKey().generatedAlwaysAsIdentity(),
-  name: varchar({ length: 255 }).notNull(),
-  age: integer().notNull(),
-  email: varchar({ length: 255 }).notNull().unique(),
+export const suggestions = pgTable("suggestions", {
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+    timestamp: timestamp('timestamp').defaultNow().notNull(),
+    content: text()
 });
