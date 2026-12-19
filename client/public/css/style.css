@@ -9,7 +9,6 @@ a {
 
 .content {
     display: flex;
-    flex-wrap: wrap;
     gap: 16px;
     align-items: center;
     text-align: left;
@@ -26,14 +25,27 @@ a {
     color: #ffffff;
 }
 
+.track-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+}
+
 #nowplaying-album {
     color: #444444;
     font-size: 24px;
     font-weight: 400;
+    margin: 0;
 }
 
 #nowplaying-artist {
-    flex-basis: 100%;
     font-size: 24px;
     font-weight: 400;
+    margin: 0;
 }
