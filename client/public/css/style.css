@@ -1,4 +1,10 @@
 body {
+    font-family: "Roboto Mono", monospace;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 24px;
+    color: #ffffff;
     background-color: #000000;
 }
 
@@ -7,22 +13,13 @@ a {
     text-decoration: none;
 }
 
-.content {
+.now-playing {
     display: flex;
     gap: 16px;
     align-items: center;
     text-align: left;
     max-width: 70vw;
     margin-inline: auto;
-}
-
-.content {
-    font-family: "Roboto Mono", monospace;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 24px;
-    color: #ffffff;
 }
 
 .track-details {
@@ -45,7 +42,7 @@ a {
 }
 
 #nowplaying-artist {
-    font-size: 24px;
+    font-size: 18px;
     font-weight: 400;
     margin: 0;
 }
