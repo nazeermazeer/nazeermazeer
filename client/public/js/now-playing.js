@@ -1,6 +1,6 @@
 "use strict";
 document.addEventListener("DOMContentLoaded", setSpotify);
-const title = document.getElementById("title");
+const title = document.getElementById("nowplaying-title");
 async function getSpotify() {
     const URL = "https://br-blue-river-behwhd19-nowplaying.compute.c-9.us-east-2.aws.neon.tech/";
     try {
