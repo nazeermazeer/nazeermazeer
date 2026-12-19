@@ -27,12 +27,15 @@ a {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    /* flex: 1;
+    min-width: 0; */
 }
 
 .title-row {
     display: flex;
     align-items: baseline;
     gap: 16px;
+    /* width: 100%; */
 }
 
 #spotify-activity {
@@ -50,4 +53,10 @@ a {
     font-size: 18px;
     font-weight: 400;
     margin: 0;
+}
+
+#spotify-recommend {
+    margin-left: auto;
+    margin-top: auto;
+    margin-bottom: 1px;
 }
