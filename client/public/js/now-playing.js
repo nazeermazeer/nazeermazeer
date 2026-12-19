@@ -26,6 +26,8 @@ async function setSpotify() {
     const spotify = await getSpotify();
     if (title) {
         title.textContent = spotify.title;
+        title.href = spotify.songUrl;
+        console.info(spotify.songUrl);
     }
     if (album) {
         album.textContent = spotify.album;
