@@ -9,7 +9,7 @@ const db = drizzle(process.env.DATABASE_URL!);
 
 async function main() {
     const suggestion: typeof db_suggestions.$inferInsert = {
-        content: 'Thick of It by KSI',
+        content: 'This is test #2',
     };
 
     await db.insert(db_suggestions).values(suggestion);
