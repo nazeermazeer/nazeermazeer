@@ -8,17 +8,12 @@ const picture = document.getElementById("spotify-pic");
 async function getSpotify() {
     const URL = "https://br-blue-river-behwhd19-nowplaying.compute.c-9.us-east-2.aws.neon.tech/";
     try {
-        const response = await fetch(URL, {
-            method: "GET",
-            headers: {
-                "Content-Type": "application/json",
-            },
+        const response = await fetch(URL, { method: "GET", headers: { "Content-Type": "application/json", },
         });
         if (!response.ok) {
             throw new Error(`HTTP error! Status: ${response.status}`);
         }
         const data = await response.json();
-        console.log(data);
         return data;
     }
     catch (error) {
@@ -26,6 +21,7 @@ async function getSpotify() {
     }
 }
 async function setSpotify() {
+    console.info("updated spotify information");
     const spotify = await getSpotify();
     if (activity) {
         if (spotify.isPlaying) {
@@ -48,4 +44,5 @@ async function setSpotify() {
     if (picture) {
         picture.src = spotify.albumImageUrl;
     }
+    setTimeout(setSpotify, 10000);
 }

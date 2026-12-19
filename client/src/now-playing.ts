@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", setSpotify)
 
-const activity = document.getElementById("spotify-status");
+const activity = document.getElementById("spotify-activity");
 const title = document.getElementById("spotify-title") as HTMLAnchorElement | null;
 const artist = document.getElementById("spotify-artist")
 const album = document.getElementById("spotify-album")
@@ -19,7 +19,6 @@ async function getSpotify() {
         }
 
         const data = await response.json();
-        console.log(data);
         return data;
     } catch (error) {
         console.error("failed to fetch now playing:", error);
@@ -52,4 +51,6 @@ async function setSpotify() {
     if (picture) {
         picture.src = spotify.albumImageUrl
     }
+
+    setTimeout(setSpotify, 10000);
 }
