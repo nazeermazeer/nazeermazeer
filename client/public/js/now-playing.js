@@ -1,6 +1,7 @@
 "use strict";
 document.addEventListener("DOMContentLoaded", setSpotify);
 const title = document.getElementById("nowplaying-title");
+const artist = document.getElementById("nowplaying-artist");
 const album = document.getElementById("nowplaying-album");
 async function getSpotify() {
     const URL = "https://br-blue-river-behwhd19-nowplaying.compute.c-9.us-east-2.aws.neon.tech/";
@@ -27,7 +28,9 @@ async function setSpotify() {
     if (title) {
         title.textContent = spotify.title;
         title.href = spotify.songUrl;
-        console.info(spotify.songUrl);
+    }
+    if (artist) {
+        artist.textContent = spotify.artist;
     }
     if (album) {
         album.textContent = spotify.album;
