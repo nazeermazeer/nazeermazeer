@@ -1,9 +1,9 @@
 document.addEventListener("DOMContentLoaded", setSpotify)
 
-const title = document.getElementById("nowplaying-title") as HTMLAnchorElement | null;
-const artist = document.getElementById("nowplaying-artist")
-const album = document.getElementById("nowplaying-album")
-const picture = document.getElementById("nowplaying-pic") as HTMLImageElement | null;
+const title = document.getElementById("spotify-title") as HTMLAnchorElement | null;
+const artist = document.getElementById("spotify-artist")
+const album = document.getElementById("spotify-album")
+const picture = document.getElementById("spotify-pic") as HTMLImageElement | null;
 
 async function getSpotify() {
   const URL = "https://br-blue-river-behwhd19-nowplaying.compute.c-9.us-east-2.aws.neon.tech/";

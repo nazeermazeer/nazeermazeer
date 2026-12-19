@@ -35,14 +35,14 @@ a {
     gap: 16px;
 }
 
-#nowplaying-album {
+#spotify-album {
     color: #444444;
     font-size: 24px;
     font-weight: 400;
     margin: 0;
 }
 
-#nowplaying-artist {
+#spotify-artist {
     font-size: 18px;
     font-weight: 400;
     margin: 0;
