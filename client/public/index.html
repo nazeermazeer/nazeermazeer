@@ -11,17 +11,19 @@
         <script src="js/clock.js" defer></script>
     </head>
     <body>
+        <a id="spotify-link" target="_blank" rel="noopener noreferrer">
         <p id="spotify-activity">sleeping</p>
-        <div class="now-playing">
-            <img id="spotify-pic" src="images/question.png" width="100" height="100">
-            <div class="track-details">
-                <div class="title-row">
-                    <a id="spotify-title" target="_blank" rel="noopener noreferrer">???</a>
-                    <p id="spotify-album"></p>
+            <div class="now-playing">
+                <img id="spotify-pic" src="images/question.png" width="100" height="100">
+                <div class="track-details">
+                    <div class="title-row">
+                        <p id="spotify-title">???</p>
+                        <p id="spotify-album"></p>
+                    </div>
+                    <p id="spotify-artist"></p>
                 </div>
-                <p id="spotify-artist"></p>
             </div>
-        </div>
+        </a>
         <p id="suggestions-open">got suggestions?</p>
 
         <dialog id="suggestions-dialog">

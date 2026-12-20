@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", setSpotify)
 
+const link = document.getElementById("spotify-link") as HTMLAnchorElement
 const activity = document.getElementById("spotify-activity");
 const title = document.getElementById("spotify-title") as HTMLAnchorElement | null;
 const artist = document.getElementById("spotify-artist")
@@ -37,7 +38,6 @@ async function setSpotify() {
 
     if (title) {
         title.textContent = spotify.title
-        title.href = spotify.songUrl
     }
 
     if (artist) {
@@ -50,6 +50,10 @@ async function setSpotify() {
 
     if (picture) {
         picture.src = spotify.albumImageUrl
+    }
+
+    if (link) {
+        link.href = spotify.songUrl
     }
 
     setTimeout(setSpotify, 10000);
