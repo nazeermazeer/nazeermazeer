@@ -19,8 +19,8 @@ export default defineConfig({
   },
 
   functions: {
-    'nowplaying': {
-      name: 'Now Playing',
+    'getspotify': {
+      name: 'Get Spotify',
       source: './functions/getspotify.ts',
       env: {
         SPOTIFY_CLIENT_ID: { value: process.env.SPOTIFY_CLIENT_ID, required: true },
