@@ -16,7 +16,10 @@ export default async function submit_suggestions(request: Request) {
         const content = (await data).get('content') as string;
 
         await db.insert(db_suggestions).values({content: content})
+
+        return Response.redirect('https://unfound.2bd.net', 303);
     } catch (error) {
         console.error('suggestion save error:', error);
+        return new Response('internal server error: failed to save suggestion', { status: 500 });
     }
 }
