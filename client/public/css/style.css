@@ -66,6 +66,7 @@ a {
     font-size: 10px;
     font-style: italic;
     text-decoration: underline;
+    cursor: pointer;
 }
 
 #clock {
