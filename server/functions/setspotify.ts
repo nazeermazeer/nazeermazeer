@@ -1,25 +1,19 @@
 import dotenv from 'dotenv';
+import { db_lastTrack } from '../src/db/schema';
+import { drizzle } from 'drizzle-orm/postgres/neon-http';
+import { sql } from 'drizzle-orm/sql';
 
 dotenv.config({ path: '.env.local' });
 dotenv.config({ path: 'server/.env.local' });
 dotenv.config();
 
-type Track = {
-    isPlaying: boolean;
-    title: string;
-    artist: string;
-    album: string;
-    albumImageUrl?: string;
-    songUrl: string;
-};
+const db = drizzle(process.env.DATABASE_URL!);
 
 const cors_headers = {
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Allow-Methods': 'GET, OPTIONS',
 };
-
-let lastTrack: Track | null = null;
 
 async function getAccessToken() {
     const basicAuth = Buffer.from(`${process.env.SPOTIFY_CLIENT_ID}:${process.env.SPOTIFY_CLIENT_SECRET}`).toString('base64');
@@ -71,7 +65,7 @@ export default async function set_spotify(request: Request): Promise<Response> {
             return new Response(JSON.stringify({}), {status: 204, headers: {...cors_headers}});
         }
 
-        lastTrack = {
+        const lastTrack: typeof db_lastTrack.$inferInsert = {
             isPlaying: song.is_playing,
             title: song.item.name,
             artist: song.item.artists.map((artist: { name: string }) => artist.name).join(', '),
@@ -80,9 +74,13 @@ export default async function set_spotify(request: Request): Promise<Response> {
             songUrl: song.item.external_urls.spotify,
         };
 
+        await db.update(db_lastTrack).set(lastTrack).where(sql`(SELECT count(*) FROM ${db_lastTrack}) = 1`);
+
         return new Response(JSON.stringify({}), {status: 200, headers: {...cors_headers}});
     } catch (error) {
         console.error('failed to fetch Spotify track:', error);
         return new Response(JSON.stringify({}), {status: 502, headers: {...cors_headers}})
+    } finally {
+        db.$client.end();
     }
 }
