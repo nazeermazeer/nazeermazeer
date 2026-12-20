@@ -68,7 +68,7 @@ async function getAccessToken() {
     return data.access_token as string;
 }
 
-export default async function nowplaying(request: Request): Promise<Response> {
+export default async function now_playing(request: Request): Promise<Response> {
     if (request.method === 'OPTIONS') {
         return new Response(null, { status: 204, headers: corsHeaders });
     }
