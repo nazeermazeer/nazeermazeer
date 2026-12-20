@@ -76,6 +76,11 @@ a {
     flex-direction: column;
 }
 
+form {
+    display: flex;
+    flex-direction: column;
+}
+
 input[type="text"], input[type="button"] {
     font: inherit;
     box-sizing: border-box;
@@ -91,18 +96,20 @@ input[type="text"] {
     width: 100%;
 }
 
-input[type="button"] {
-    border: none;
+.suggestions-buttons {
     margin-left: auto;
-    cursor: pointer;
+    flex-direction: row;
 }
 
-#suggestions-close {
+#suggestions-close, input[type="button"] {
+    border: none;
     background-color: #111111;
     color: #ffffff;
     border: none;
     margin-left: auto;
     cursor: pointer;
+    font-size: 16px;
+    font-family: inherit;
 }
 
 #clock {
