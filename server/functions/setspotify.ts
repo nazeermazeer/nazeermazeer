@@ -1,6 +1,6 @@
 import dotenv from 'dotenv';
 import { db_lastTrack } from '../src/db/schema';
-import { drizzle } from 'drizzle-orm/postgres/neon-http';
+import { drizzle } from "drizzle-orm/neon-http";
 import { sql } from 'drizzle-orm/sql';
 
 dotenv.config({ path: '.env.local' });
@@ -57,8 +57,6 @@ export default async function schedule_updates(request: Request): Promise<Respon
     } catch (error) {
         console.error('failed to fetch Spotify track:', error);
         return new Response(JSON.stringify({}), {status: 502, headers: {...cors_headers}})
-    } finally {
-        db.$client.end();
     }
 }
 

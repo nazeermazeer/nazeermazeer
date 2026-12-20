@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import { drizzle } from 'drizzle-orm/postgres/neon-http';
+import { drizzle } from "drizzle-orm/neon-http";
 import { config } from 'dotenv';
 import { db_lastTrack } from '../src/db/schema';
   
@@ -14,22 +14,18 @@ const cors_headers = {
 }
 
 export default async function get_spotify(request: Request) {
-    try {
-        if (request.method === 'OPTIONS') {
-            return new Response(null, {status: 204, headers: cors_headers});
-        }
-
-        if (request.method !== 'GET') {
-            return new Response(JSON.stringify({error: "that method is not allowed"}), {
-                status: 405, headers: {...cors_headers, 'Content-Type': 'application/json'}
-            });
-        }
-
-        const track = await db.select().from(db_lastTrack);
-        return new Response(JSON.stringify(track), {
-            status: 200, headers: {...cors_headers, 'Content-Type': 'application/json'}
-        });
-    } finally {
-        db.$client.end()
+    if (request.method === 'OPTIONS') {
+        return new Response(null, {status: 204, headers: cors_headers});
     }
+
+    if (request.method !== 'GET') {
+        return new Response(JSON.stringify({error: "that method is not allowed"}), {
+            status: 405, headers: {...cors_headers, 'Content-Type': 'application/json'}
+        });
+    }
+
+    const track = await db.select().from(db_lastTrack);
+    return new Response(JSON.stringify(track), {
+        status: 200, headers: {...cors_headers, 'Content-Type': 'application/json'}
+    });
 }

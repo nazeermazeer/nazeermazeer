@@ -31,6 +31,10 @@ export default defineConfig({
         SPOTIFY_CLIENT_SECRET: { value: process.env.SPOTIFY_CLIENT_SECRET, required: true },
         SPOTIFY_REFRESH_TOKEN: { value: process.env.SPOTIFY_REFRESH_TOKEN, required: true }
       }
+    },
+    'suggestions': {
+        name: 'Suggestions',
+        source: './functions/suggestions.ts'
     }
   },
   triggers: {

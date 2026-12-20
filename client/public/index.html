@@ -26,8 +26,8 @@
 
         <dialog id="suggestions-dialog">
             <p>(i might regret adding this)</p>
-            <form>
-                <input type="text" id="content" name="suggestion" placeholder="Enter your suggestion" required>
+            <form action="http://localhost:8789" method="post">
+                <input type="text" id="content" name="content" placeholder="Enter your suggestion" required>
                 <div class="suggestions-buttons">
                     <button id="suggestions-close">close</button>
                     <input type="button" value="send">

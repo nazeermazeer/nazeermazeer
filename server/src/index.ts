@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import { drizzle } from 'drizzle-orm/postgres/neon-http';
+import { drizzle } from "drizzle-orm/neon-http";
 import { db_suggestions } from './db/schema';
 import { config } from 'dotenv';
   
@@ -21,4 +21,4 @@ async function main() {
     console.log(suggestions[0].id)
 }
 
-main().finally(() => db.$client.end());
+main()
