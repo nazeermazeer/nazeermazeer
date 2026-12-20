@@ -42,7 +42,7 @@ a {
     margin-bottom: 10px;
 }
 
-#spotify-album, #spotify-suggestions {
+#spotify-album, #suggestions-open {
     color: #444444;
     font-size: 24px;
     font-weight: 400;
@@ -61,7 +61,7 @@ a {
     margin-bottom: 1px;
 }
 
-#spotify-suggestions {
+#suggestions-open {
     margin-top: 10px;
     font-size: 10px;
     font-style: italic;
