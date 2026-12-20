@@ -76,11 +76,31 @@ a {
     flex-direction: column;
 }
 
+input[type="text"], input[type="button"] {
+    font: inherit;
+    box-sizing: border-box;
+    background-color: #111111;
+    color: #ffffff;
+}
+
+input[type="text"] {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+}
+
+input[type="button"] {
+    border: none;
+    margin-left: auto;
+    cursor: pointer;
+}
+
 #suggestions-close {
     background-color: #111111;
     color: #ffffff;
-    border: 1px;
-    border-radius: 8px;
+    border: none;
     margin-left: auto;
     cursor: pointer;
 }
