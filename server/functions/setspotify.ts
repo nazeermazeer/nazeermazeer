@@ -9,6 +9,8 @@ dotenv.config();
 
 const db = drizzle(process.env.DATABASE_URL!);
 
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
 const cors_headers = {
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Headers': 'Content-Type',
@@ -47,9 +49,11 @@ export default async function schedule_updates(request: Request): Promise<Respon
         }
 
         const accessToken = await getAccessToken();
-        set_spotify(accessToken);
+        for (let i = 1; i <= 10; i++) {
+            setTimeout(() => set_spotify(accessToken), i * 6000)
+        }
 
-        return new Response(JSON.stringify({}), {status: 200, headers: {...cors_headers}});
+        return new Response(JSON.stringify({}), {status: 202, headers: {...cors_headers}});
     } catch (error) {
         console.error('failed to fetch Spotify track:', error);
         return new Response(JSON.stringify({}), {status: 502, headers: {...cors_headers}})
@@ -59,23 +63,27 @@ export default async function schedule_updates(request: Request): Promise<Respon
 }
 
 
-async function set_spotify(access_token: string) {
+async function set_spotify(access_token: string): Promise<number> {
     const response = await fetch('https://api.spotify.com/v1/me/player', {
         headers: { Authorization: `Bearer ${access_token}` },
     });
 
     if (response.status === 204) {
-        return new Response(JSON.stringify({}), {status: 204, headers: {...cors_headers}});
+        return 204;
     }
 
     if (!response.ok) {
-        const errorBody = await response.text();
-        throw new Error(`Spotify playback request failed (${response.status}): ${errorBody}`);
+        if (response.status === 429) {
+            return 429
+        } else {
+            const errorBody = await response.text();
+            throw new Error(`Spotify playback request failed (${response.status}): ${errorBody}`);
+        }
     }
 
     const song = await response.json();
     if (!song?.item) {
-        return new Response(JSON.stringify({}), {status: 204, headers: {...cors_headers}});
+        return 204;
     }
 
     const lastTrack: typeof db_lastTrack.$inferInsert = {
@@ -88,5 +96,6 @@ async function set_spotify(access_token: string) {
     };
 
     await db.update(db_lastTrack).set(lastTrack).where(sql`(SELECT count(*) FROM ${db_lastTrack}) = 1`);
+    return response.status
 }
 
