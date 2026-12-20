@@ -21,7 +21,7 @@ export default defineConfig({
   functions: {
     'nowplaying': {
       name: 'Now Playing',
-      source: './functions/spotify.ts',
+      source: './functions/getspotify.ts',
       env: {
         SPOTIFY_CLIENT_ID: { value: process.env.SPOTIFY_CLIENT_ID, required: true },
         SPOTIFY_CLIENT_SECRET: { value: process.env.SPOTIFY_CLIENT_SECRET, required: true },
