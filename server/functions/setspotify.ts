@@ -38,7 +38,7 @@ async function getAccessToken() {
     return data.access_token as string;
 }
 
-export default async function set_spotify(request: Request): Promise<Response> {
+export default async function schedule_updates(request: Request): Promise<Response> {
     try {
         if (!request.headers.get('x-neon-trigger-invocation-id')) {
             return new Response(JSON.stringify({error: "Unauthorized"}), {
@@ -47,34 +47,7 @@ export default async function set_spotify(request: Request): Promise<Response> {
         }
 
         const accessToken = await getAccessToken();
-        const response = await fetch('https://api.spotify.com/v1/me/player', {
-            headers: { Authorization: `Bearer ${accessToken}` },
-        });
-
-        if (response.status === 204) {
-            return new Response(JSON.stringify({}), {status: 204, headers: {...cors_headers}});
-        }
-
-        if (!response.ok) {
-            const errorBody = await response.text();
-            throw new Error(`Spotify playback request failed (${response.status}): ${errorBody}`);
-        }
-
-        const song = await response.json();
-        if (!song?.item) {
-            return new Response(JSON.stringify({}), {status: 204, headers: {...cors_headers}});
-        }
-
-        const lastTrack: typeof db_lastTrack.$inferInsert = {
-            isPlaying: song.is_playing,
-            title: song.item.name,
-            artist: song.item.artists.map((artist: { name: string }) => artist.name).join(', '),
-            album: song.item.album.name,
-            albumImageUrl: song.item.album.images[0]?.url,
-            songUrl: song.item.external_urls.spotify,
-        };
-
-        await db.update(db_lastTrack).set(lastTrack).where(sql`(SELECT count(*) FROM ${db_lastTrack}) = 1`);
+        set_spotify(accessToken);
 
         return new Response(JSON.stringify({}), {status: 200, headers: {...cors_headers}});
     } catch (error) {
@@ -84,3 +57,36 @@ export default async function set_spotify(request: Request): Promise<Response> {
         db.$client.end();
     }
 }
+
+
+async function set_spotify(access_token: string) {
+    const response = await fetch('https://api.spotify.com/v1/me/player', {
+        headers: { Authorization: `Bearer ${access_token}` },
+    });
+
+    if (response.status === 204) {
+        return new Response(JSON.stringify({}), {status: 204, headers: {...cors_headers}});
+    }
+
+    if (!response.ok) {
+        const errorBody = await response.text();
+        throw new Error(`Spotify playback request failed (${response.status}): ${errorBody}`);
+    }
+
+    const song = await response.json();
+    if (!song?.item) {
+        return new Response(JSON.stringify({}), {status: 204, headers: {...cors_headers}});
+    }
+
+    const lastTrack: typeof db_lastTrack.$inferInsert = {
+        isPlaying: song.is_playing,
+        title: song.item.name,
+        artist: song.item.artists.map((artist: { name: string }) => artist.name).join(', '),
+        album: song.item.album.name,
+        albumImageUrl: song.item.album.images[0]?.url,
+        songUrl: song.item.external_urls.spotify,
+    };
+
+    await db.update(db_lastTrack).set(lastTrack).where(sql`(SELECT count(*) FROM ${db_lastTrack}) = 1`);
+}
+
