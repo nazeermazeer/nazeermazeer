@@ -24,7 +24,7 @@ export default defineConfig({
       source: './functions/getspotify.ts'
     },
     'setspotify': {
-      name: 'Get Spotify',
+      name: 'Set Spotify',
       source: './functions/setspotify.ts',
       env: {
         SPOTIFY_CLIENT_ID: { value: process.env.SPOTIFY_CLIENT_ID, required: true },
