@@ -69,6 +69,22 @@ a {
     cursor: pointer;
 }
 
+#suggestions-dialog[open] {
+    background-color: #111111;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+}
+
+#suggestions-close {
+    background-color: #111111;
+    color: #ffffff;
+    border: 1px;
+    border-radius: 8px;
+    margin-left: auto;
+    cursor: pointer;
+}
+
 #clock {
     margin-top: 100px;
     font-size: 18px;

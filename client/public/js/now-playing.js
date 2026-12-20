@@ -48,5 +48,6 @@ async function setSpotify() {
 const open_btn = document.getElementById("suggestions-open");
 const dialog = document.getElementById("suggestions-dialog");
 const close_btn = document.getElementById("suggestions-close");
+dialog.close();
 open_btn.addEventListener("click", () => { dialog.showModal(); });
 close_btn.addEventListener("click", () => { dialog.close(); });
