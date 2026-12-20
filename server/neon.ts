@@ -33,4 +33,13 @@ export default defineConfig({
       }
     }
   },
+  triggers: {
+    "update-spotify": {
+      type: "schedule",
+      function: "setspotify",
+      cron: "*/1 * * * *",
+      functionPath: "/",
+      enabled: true
+    },
+  },
 });
