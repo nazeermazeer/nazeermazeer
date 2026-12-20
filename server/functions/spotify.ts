@@ -41,10 +41,7 @@ function stoppedResponse() {
 }
 
 async function getAccessToken() {
-    const clientId = process.env.SPOTIFY_CLIENT_ID;
-    const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
-    const refreshToken = process.env.SPOTIFY_REFRESH_TOKEN;
-    const basicAuth = Buffer.from(`${clientId}:${clientSecret}`).toString('base64');
+    const basicAuth = Buffer.from(`${process.env.SPOTIFY_CLIENT_ID}:${process.env.SPOTIFY_CLIENT_SECRET}`).toString('base64');
 
     const response = await fetch('https://accounts.spotify.com/api/token', {
         method: 'POST',
@@ -54,7 +51,7 @@ async function getAccessToken() {
         },
         body: new URLSearchParams({
             grant_type: 'refresh_token',
-            refresh_token: refreshToken ?? '',
+            refresh_token: process.env.SPOTIFY_REFRESH_TOKEN ?? '',
         }),
     });
     const data = await response.json();
@@ -68,26 +65,8 @@ async function getAccessToken() {
     return data.access_token as string;
 }
 
-export default async function now_playing(request: Request): Promise<Response> {
-    if (request.method === 'OPTIONS') {
-        return new Response(null, { status: 204, headers: corsHeaders });
-    }
-
-    if (request.method !== 'GET') {
-        return jsonResponse({ error: 'method not allowed' }, 405);
-    }
-
+export default async function now_playing(): Promise<Response> {
     try {
-        const missingConfig = [
-            ['SPOTIFY_CLIENT_ID', process.env.SPOTIFY_CLIENT_ID],
-            ['SPOTIFY_CLIENT_SECRET', process.env.SPOTIFY_CLIENT_SECRET],
-            ['SPOTIFY_REFRESH_TOKEN', process.env.SPOTIFY_REFRESH_TOKEN],
-        ].filter(([, value]) => !value).map(([name]) => name);
-
-        if (missingConfig.length > 0) {
-            throw new Error(`Missing Spotify configuration: ${missingConfig.join(', ')}`);
-        }
-
         const accessToken = await getAccessToken();
         const response = await fetch('https://api.spotify.com/v1/me/player', {
             headers: { Authorization: `Bearer ${accessToken}` },
