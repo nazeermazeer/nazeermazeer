@@ -13,32 +13,13 @@ type Track = {
     songUrl: string;
 };
 
-const corsHeaders = {
+const cors_headers = {
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Allow-Methods': 'GET, OPTIONS',
 };
 
 let lastTrack: Track | null = null;
-
-function jsonResponse(body: unknown, status = 200, extraHeaders: Record<string, string> = {}) {
-    return new Response(JSON.stringify(body), {
-        status,
-        headers: {
-            ...corsHeaders,
-            'Content-Type': 'application/json',
-            ...extraHeaders,
-        },
-    });
-}
-
-function stoppedResponse() {
-    return jsonResponse(
-        lastTrack ? { ...lastTrack, isPlaying: false } : { isPlaying: false },
-        200,
-        { 'Cache-Control': 'public, s-maxage=30, stale-while-revalidate=15' },
-    );
-}
 
 async function getAccessToken() {
     const basicAuth = Buffer.from(`${process.env.SPOTIFY_CLIENT_ID}:${process.env.SPOTIFY_CLIENT_SECRET}`).toString('base64');
@@ -57,23 +38,27 @@ async function getAccessToken() {
     const data = await response.json();
 
     if (!response.ok || !data.access_token) {
-        throw new Error(
-            `Spotify token request failed (${response.status}): ${data.error_description ?? data.error ?? 'unknown error'}`,
-        );
+        throw new Error(`Spotify token request failed (${response.status}): ${data.error_description ?? data.error ?? 'unknown error'}`);
     }
 
     return data.access_token as string;
 }
 
-export default async function now_playing(): Promise<Response> {
+export default async function set_spotify(request: Request): Promise<Response> {
     try {
+        if (!request.headers.get('x-neon-trigger-invocation-id')) {
+            return new Response(JSON.stringify({error: "Unauthorized"}), {
+                status: 401, headers: {...cors_headers, 'Content-Type': 'application/json'
+            }})
+        }
+
         const accessToken = await getAccessToken();
         const response = await fetch('https://api.spotify.com/v1/me/player', {
             headers: { Authorization: `Bearer ${accessToken}` },
         });
 
         if (response.status === 204) {
-            return stoppedResponse();
+            return new Response(JSON.stringify({}), {status: 204, headers: {...cors_headers}});
         }
 
         if (!response.ok) {
@@ -83,7 +68,7 @@ export default async function now_playing(): Promise<Response> {
 
         const song = await response.json();
         if (!song?.item) {
-            return stoppedResponse();
+            return new Response(JSON.stringify({}), {status: 204, headers: {...cors_headers}});
         }
 
         lastTrack = {
@@ -95,14 +80,9 @@ export default async function now_playing(): Promise<Response> {
             songUrl: song.item.external_urls.spotify,
         };
 
-        return jsonResponse(lastTrack, 200, {
-            'Cache-Control': 'public, s-maxage=30, stale-while-revalidate=15',
-        });
+        return new Response(JSON.stringify({}), {status: 200, headers: {...cors_headers}});
     } catch (error) {
-        console.error('Failed to fetch Spotify track:', error);
-        return jsonResponse(
-            { isPlaying: false, error: 'failed to fetch track' },
-            502,
-        );
+        console.error('failed to fetch Spotify track:', error);
+        return new Response(JSON.stringify({}), {status: 502, headers: {...cors_headers}})
     }
 }
