@@ -54,3 +54,14 @@ async function setSpotify() {
 
     setTimeout(setSpotify, 10000);
 }
+
+const suggestions = document.getElementById("spotify-suggestions") as HTMLTextAreaElement
+const dialog = document.getElementById("suggestions-dialog") as HTMLDialogElement
+const close_btn = document.getElementById("close-btn") as HTMLButtonElement
+suggestions.addEventListener("click", 
+    () => { dialog.showModal(); }
+)
+
+close_btn.addEventListener("click", 
+    () => { dialog.close(); }
+)
