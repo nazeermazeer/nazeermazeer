@@ -101,7 +101,7 @@ input[type="text"] {
     flex-direction: row;
 }
 
-#suggestions-close, input[type="button"] {
+#suggestions-close, input[type="submit"] {
     border: none;
     background-color: #111111;
     color: #ffffff;
