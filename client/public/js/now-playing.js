@@ -31,21 +31,11 @@ async function setSpotify() {
             activity.textContent = "was listening to";
         }
     }
-    if (title) {
-        title.textContent = spotify.title;
-    }
-    if (artist) {
-        artist.textContent = spotify.artist;
-    }
-    if (album) {
-        album.textContent = spotify.album;
-    }
-    if (picture) {
-        picture.src = spotify.albumImageUrl;
-    }
-    if (link) {
-        link.href = spotify.songUrl;
-    }
+    title.textContent = spotify.title;
+    artist.textContent = spotify.artist;
+    album.textContent = spotify.album;
+    picture.src = spotify.albumImageUrl;
+    link.href = spotify.songUrl;
     setTimeout(setSpotify, 10000);
 }
 const open_btn = document.getElementById("suggestions-open");
