@@ -10,7 +10,9 @@ function do_random(seed) {
 }
 const todays_seed = Math.floor(Date.now() / 86400000);
 const daily_roll = do_random(todays_seed);
-const quotes = ["hidddd"];
+const quotes = [
+    "does anyone want baking soda"
+];
 const todays_quote = quotes[Math.floor(daily_roll() * quotes.length)];
 console.log(todays_quote);
 quote.textContent = todays_quote;

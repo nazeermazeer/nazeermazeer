@@ -13,7 +13,9 @@ const todays_seed = Math.floor(Date.now() / 86_400_000);
 
 const daily_roll = do_random(todays_seed);
 
-const quotes = []
+const quotes = [
+    "does anyone want baking soda"
+]
 
 const todays_quote = quotes[Math.floor(daily_roll() * quotes.length)]
 console.log(todays_quote)
