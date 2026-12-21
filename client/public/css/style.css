@@ -12,6 +12,11 @@ body {
     align-items: center;
 }
 
+h1 {
+    font-size: 30px;
+    text-align: center;
+}
+
 a {
     color: inherit;
     text-decoration: none;
