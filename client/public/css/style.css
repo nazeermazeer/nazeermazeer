@@ -17,6 +17,12 @@ h1 {
     text-align: center;
 }
 
+h2 {
+    font-size: 18px;
+    text-align: right;
+    color: #444444;
+}
+
 a {
     color: inherit;
     text-decoration: none;
