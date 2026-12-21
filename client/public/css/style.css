@@ -130,3 +130,13 @@ input::placeholder {
     font-size: 18px;
     justify-self: center;
 }
+
+.account {
+    display: flex;
+    align-items: center;
+}
+
+.acct-username {
+    margin-left: 10px;
+    font-size: 18px;
+}
