@@ -49,8 +49,8 @@ export default async function schedule_updates(request: Request): Promise<Respon
         }
 
         const accessToken = await getAccessToken();
-        for (let i = 1; i <= 6; i++) {
-            setTimeout(() => set_spotify(accessToken), i * 10000)
+        for (let i = 1; i <= 10; i++) {
+            setTimeout(() => set_spotify(accessToken), i * 6000)
         }
 
         return new Response(JSON.stringify({}), {status: 202, headers: {...cors_headers}});

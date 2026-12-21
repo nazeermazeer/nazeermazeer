@@ -36,7 +36,7 @@ async function setSpotify() {
     album.textContent = spotify.album;
     picture.src = spotify.albumImageUrl;
     link.href = spotify.songUrl;
-    setTimeout(setSpotify, 10000);
+    setTimeout(setSpotify, 6000);
 }
 const open_btn = document.getElementById("suggestions-open");
 const dialog = document.getElementById("suggestions-dialog");
