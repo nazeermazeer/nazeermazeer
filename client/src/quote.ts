@@ -1,13 +1,4 @@
-export {};
-
 const quote = document.getElementById("testimonial-content") as HTMLHeadingElement
-const origin = document.getElementById("testimonial-origin") as HTMLHeadingElement
-
-interface testimonial {
-    id: number
-    content: string
-    date: string
-}
 
 function do_random(seed: number): () => number {
   return function () {
@@ -22,8 +13,8 @@ const todays_seed = Math.floor(Date.now() / 86_400_000);
 
 const daily_roll = do_random(todays_seed);
 
-const testimonials: testimonial[] = []
+const quotes = []
 
-const testimonial = testimonials[Math.floor(daily_roll() * testimonials.length)]
-quote.textContent = testimonial.content;
-origin.textContent = `Testimonial ${testimonial.id} (${testimonial.date})`
+const todays_quote = quotes[Math.floor(daily_roll() * quotes.length)]
+console.log(todays_quote)
+quote.textContent = todays_quote;
