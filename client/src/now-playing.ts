@@ -1,11 +1,11 @@
 document.addEventListener("DOMContentLoaded", setSpotify)
 
 const link = document.getElementById("spotify-link") as HTMLAnchorElement
-const activity = document.getElementById("spotify-activity");
-const title = document.getElementById("spotify-title") as HTMLAnchorElement | null;
-const artist = document.getElementById("spotify-artist")
-const album = document.getElementById("spotify-album")
-const picture = document.getElementById("spotify-pic") as HTMLImageElement | null;
+const activity = document.getElementById("spotify-activity") as HTMLTextAreaElement;
+const title = document.getElementById("spotify-title") as HTMLAnchorElement;
+const artist = document.getElementById("spotify-artist") as HTMLTextAreaElement;
+const album = document.getElementById("spotify-album") as HTMLTextAreaElement;
+const picture = document.getElementById("spotify-pic") as HTMLImageElement;
 
 async function getSpotify() {
     const URL = "https://br-young-cloud-begx7gug-getspotify.compute.c-9.us-east-2.aws.neon.tech/";
@@ -36,26 +36,12 @@ async function setSpotify() {
         }
     }
 
-    if (title) {
-        title.textContent = spotify.title
-    }
-
-    if (artist) {
-        artist.textContent = spotify.artist
-    }
-
-    if (album) {
-        album.textContent = spotify.album
-    }
-
-    if (picture) {
-        picture.src = spotify.albumImageUrl
-    }
-
-    if (link) {
-        link.href = spotify.songUrl
-    }
-
+    title.textContent = spotify.title
+    artist.textContent = spotify.artist
+    album.textContent = spotify.album
+    picture.src = spotify.albumImageUrl
+    link.href = spotify.songUrl
+    
     setTimeout(setSpotify, 10000);
 }
 
