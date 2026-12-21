@@ -26,4 +26,4 @@ const testimonials: testimonial[] = [
 
 const todays_testimonial = testimonials[Math.floor(daily_roll() * testimonials.length)]
 content.textContent = "\"" + todays_testimonial.content + "\"";
-origination.textContent = `Testimonial #${todays_testimonial.id} (${todays_testimonial.date})`;
+origination.textContent = `- Testimonial #${todays_testimonial.id} (${todays_testimonial.date})`;
