@@ -1,4 +1,11 @@
-const quote = document.getElementById("testimonial-content") as HTMLHeadingElement
+const content = document.getElementById("testimonial-content") as HTMLParagraphElement
+const origination = document.getElementById("testimonial-origin") as HTMLParagraphElement
+
+interface testimonial {
+    id: number
+    content: string,
+    date: string
+}
 
 function do_random(seed: number): () => number {
   return function () {
@@ -13,10 +20,8 @@ const todays_seed = Math.floor(Date.now() / 86_400_000);
 
 const daily_roll = do_random(todays_seed);
 
-const quotes = [
-    "does anyone want baking soda"
-]
+const testimonials: testimonial[] = []
 
-const todays_quote = quotes[Math.floor(daily_roll() * quotes.length)]
-console.log(todays_quote)
-quote.textContent = todays_quote;
+const todays_testimonial = testimonials[Math.floor(daily_roll() * testimonials.length)]
+content.textContent = todays_testimonial.content;
+origination.textContent = `Testimonial #${todays_testimonial.id} (${todays_testimonial.date})`;

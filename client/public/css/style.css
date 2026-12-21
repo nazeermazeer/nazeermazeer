@@ -22,6 +22,10 @@ a {
     text-decoration: none;
 }
 
+.testimonial {
+    text-align: center;
+}
+
 .now-playing {
     display: flex;
     gap: 16px;
