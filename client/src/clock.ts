@@ -7,7 +7,7 @@ const date_formatter = new Intl.DateTimeFormat('en-US', {
 });
 
 function do_clock() {
-    clock.textContent = "Today is " + date_formatter.format(new Date())
+    clock.textContent = "Currently living in " + date_formatter.format(new Date())
     requestAnimationFrame(do_clock)
 }
 
