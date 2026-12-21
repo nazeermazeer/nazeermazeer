@@ -159,11 +159,6 @@ footer {
     color: #444444;
     font-size: 16px;
     text-decoration: underline;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
 }
 
 button {
@@ -174,4 +169,12 @@ button {
   color: inherit;
   text-decoration: underline;
   cursor: pointer;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
 }
