@@ -23,5 +23,5 @@ const daily_roll = do_random(todays_seed);
 const testimonials: testimonial[] = []
 
 const todays_testimonial = testimonials[Math.floor(daily_roll() * testimonials.length)]
-content.textContent = todays_testimonial.content;
+content.textContent = "\"" + todays_testimonial.content + "\"";
 origination.textContent = `Testimonial #${todays_testimonial.id} (${todays_testimonial.date})`;
