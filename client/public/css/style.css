@@ -1,4 +1,4 @@
-body {
+body, footer {
     font-family: "Roboto Mono", monospace;
     font-optical-sizing: auto;
     font-weight: 400;
@@ -152,4 +152,11 @@ input::placeholder {
 .acct-username {
     margin-left: 10px;
     font-size: 18px;
+}
+
+footer {
+    text-align: center;
+    color: #444444;
+    font-size: 16px;
+    text-decoration: underline;
 }
