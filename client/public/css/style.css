@@ -48,9 +48,12 @@ a {
 }
 
 .title-row {
-    display: flex;
     align-items: baseline;
     gap: 16px;
+}
+
+.spotify-track {
+    display: inline;
 }
 
 #spotify-activity {
