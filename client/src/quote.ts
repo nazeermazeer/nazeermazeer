@@ -4,8 +4,8 @@ const quote = document.getElementById("testimonial-content") as HTMLHeadingEleme
 const origin = document.getElementById("testimonial-origin") as HTMLHeadingElement
 
 interface testimonial {
+    id: number
     content: string
-    number: number
     date: string
 }
 
@@ -26,4 +26,4 @@ const testimonials: testimonial[] = []
 
 const testimonial = testimonials[Math.floor(daily_roll() * testimonials.length)]
 quote.textContent = testimonial.content;
-origin.textContent = `Testimonial ${testimonial.number} (${testimonial.date})`
+origin.textContent = `Testimonial ${testimonial.id} (${testimonial.date})`
