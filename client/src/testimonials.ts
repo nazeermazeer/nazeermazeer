@@ -2,6 +2,9 @@ const testimonial = document.getElementById("testimonial") as HTMLDivElement
 const content = document.getElementById("testimonial-content") as HTMLParagraphElement
 const origination = document.getElementById("testimonial-origin") as HTMLParagraphElement
 
+const style = window.getComputedStyle(document.body);
+const width = parseFloat(style.maxWidth)
+
 interface testimonial {
     id: number
     content: string,
@@ -77,14 +80,14 @@ function cycleTestimonial(timestamp: number) {
         cancelAnimationFrame(animation_id)
         return
     }
-    if (x_pos < -100) {
+    if (x_pos < (width * -0.3)) {
         left_side = false
-        x_pos = elapsed + 500
+        x_pos = elapsed + width
     } else {
         if (left_side) {
             x_pos = elapsed * -1
         } else {
-            x_pos = elapsed * -1 + 600
+            x_pos = elapsed * -1 + width
         }
     }
 

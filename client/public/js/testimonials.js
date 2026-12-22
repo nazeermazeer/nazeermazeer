@@ -2,6 +2,8 @@
 const testimonial = document.getElementById("testimonial");
 const content = document.getElementById("testimonial-content");
 const origination = document.getElementById("testimonial-origin");
+const style = window.getComputedStyle(document.body);
+const width = parseFloat(style.maxWidth);
 const testimonials = [
     { id: 1, content: "you stalker", date: "2/27/2026" },
     { id: 2, content: "You're special", date: "3/27/2026" },
@@ -66,16 +68,16 @@ function cycleTestimonial(timestamp) {
         cancelAnimationFrame(animation_id);
         return;
     }
-    if (x_pos < -100) {
+    if (x_pos < (width * -0.3)) {
         left_side = false;
-        x_pos = elapsed + 500;
+        x_pos = elapsed + width;
     }
     else {
         if (left_side) {
             x_pos = elapsed * -1;
         }
         else {
-            x_pos = elapsed * -1 + 600;
+            x_pos = elapsed * -1 + width;
         }
     }
     testimonial.style.transform = `translateX(${x_pos}px)`;
