@@ -67,11 +67,13 @@ async function set_spotify(access_token: string): Promise<number> {
     });
 
     if (response.status === 204) {
+        console.info("user not playing anything")
         return 204;
     }
 
     if (!response.ok) {
         if (response.status === 429) {
+            console.info("we are being rate limited")
             return 429
         } else {
             const errorBody = await response.text();
@@ -81,6 +83,7 @@ async function set_spotify(access_token: string): Promise<number> {
 
     const song = await response.json();
     if (!song?.item) {
+        console.info("user not playing anything")
         return 204;
     }
 
@@ -94,6 +97,8 @@ async function set_spotify(access_token: string): Promise<number> {
     };
 
     await db.update(db_lastTrack).set(lastTrack).where(sql`(SELECT count(*) FROM ${db_lastTrack}) = 1`);
+    console.info("updating complete - user playing " + lastTrack.title)
+
     return response.status
 }
 
