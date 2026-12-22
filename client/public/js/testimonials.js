@@ -49,13 +49,14 @@ function getRandomInt(min, max) {
     max = Math.floor(max);
     return Math.floor(Math.random() * (max - min + 1)) + min;
 }
-let animation_id;
-let x_pos = -1;
-let left_side = true;
-let animation_start = 0;
-let opacity = 1;
+let testimonial_id = 0;
 function changeTestimonial() {
-    const chosen_testimonial = testimonials[getRandomInt(0, testimonials.length - 1)];
+    let chosen_testimonial;
+    let random;
+    do {
+        random = getRandomInt(0, testimonials.length - 1);
+        chosen_testimonial = testimonials[random];
+    } while (random == testimonial_id);
     content.textContent = "\"" + chosen_testimonial.content + "\"";
     origination.textContent = `- Testimonial #${chosen_testimonial.id} (${chosen_testimonial.date})`;
 }
@@ -91,6 +92,11 @@ function cycleTestimonial(timestamp) {
     testimonial.style.opacity = opacity.toString();
     animation_id = requestAnimationFrame(cycleTestimonial);
 }
+let animation_id;
+let x_pos = -1;
+let left_side = true;
+let animation_start = 0;
+let opacity = 1;
 changeTestimonial();
 setInterval(() => {
     if (!document.hidden) {
