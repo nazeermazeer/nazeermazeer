@@ -13,5 +13,5 @@ export const db_lastTrack = pgTable("lastTrack", {
     album: text('album').notNull(),
     albumImageUrl: text('albumImageUrl'),
     songUrl: text('songUrl').notNull(),
-    updatedAt: timestamp('timestamp').defaultNow().notNull()
+    updatedAt: timestamp('timestamp').defaultNow().$onUpdate(() => new Date()).notNull()
 });

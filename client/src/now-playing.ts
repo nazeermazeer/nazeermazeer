@@ -41,8 +41,11 @@ async function setSpotify() {
     album.textContent = spotify.album
     picture.src = spotify.albumImageUrl
     link.href = spotify.songUrl
+
+    const last_updated = new Date(spotify.updatedAt)
+    const updated = new Date(last_updated.getTime() + 6000)
     
-    setTimeout(setSpotify, 6000);
+    setTimeout(setSpotify, updated.getTime() - Date.now());
 }
 
 const open_btn = document.getElementById("suggestions-open") as HTMLTextAreaElement
