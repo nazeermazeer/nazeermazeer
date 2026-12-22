@@ -117,3 +117,15 @@ setInterval(() => {
         animation_id = requestAnimationFrame(cycleTestimonial);
     }
 }, 5000);
+
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+        animation_start = 0;
+        left_side = true
+        x_pos = -1
+        opacity = 1
+        testimonial.style.transform = "translateX(0px)"
+        testimonial.style.opacity = "1"
+        cancelAnimationFrame(animation_id)
+    }
+})

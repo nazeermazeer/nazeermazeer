@@ -49,7 +49,7 @@ function getRandomInt(min, max) {
     max = Math.floor(max);
     return Math.floor(Math.random() * (max - min + 1)) + min;
 }
-let testimonial_id = 0;
+let testimonial_id = -1;
 function changeTestimonial() {
     let chosen_testimonial;
     let random;
@@ -103,3 +103,14 @@ setInterval(() => {
         animation_id = requestAnimationFrame(cycleTestimonial);
     }
 }, 5000);
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+        animation_start = 0;
+        left_side = true;
+        x_pos = -1;
+        opacity = 1;
+        testimonial.style.transform = "translateX(0px)";
+        testimonial.style.opacity = "1";
+        cancelAnimationFrame(animation_id);
+    }
+});
