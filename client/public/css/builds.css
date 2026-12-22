@@ -11,3 +11,7 @@
     text-align: right;
     text-decoration: underline;
 }
+
+hr {
+    border: 0.5px solid white;
+}
