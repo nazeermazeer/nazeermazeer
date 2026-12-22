@@ -68,6 +68,7 @@ async function set_spotify(access_token: string): Promise<number> {
 
     if (response.status === 204) {
         console.info("user not playing anything")
+        await db.update(db_lastTrack).set({isPlaying: false})
         return 204;
     }
 
