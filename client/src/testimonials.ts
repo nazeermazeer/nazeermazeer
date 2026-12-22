@@ -55,15 +55,30 @@ function getRandomInt(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-let animation_id;
-let x_pos = 0;
+let animation_id: number;
+let x_pos = -1;
+let left_side = true;
 
 const chosen_testimonial = testimonials[getRandomInt(0, testimonials.length - 1)]
 content.textContent = "\"" + chosen_testimonial.content + "\"";
 origination.textContent = `- Testimonial #${chosen_testimonial.id} (${chosen_testimonial.date})`;
 
 function cycleTestimonial(timestamp: number) {
-    x_pos = timestamp * -1
+    if (x_pos < 0 && !left_side) {
+        cancelAnimationFrame(animation_id)
+        return
+    }
+    if (x_pos < -100) {
+        left_side = false
+        x_pos = timestamp + 500
+    } else {
+        if (left_side) {
+            x_pos = timestamp * -1
+        } else {
+            x_pos = timestamp * -1 + 600
+        }
+    }
+
     testimonial.style.transform = `translateX(${x_pos}px)`;
     animation_id = requestAnimationFrame(cycleTestimonial)
 }
