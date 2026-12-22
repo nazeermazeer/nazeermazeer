@@ -83,4 +83,8 @@ function cycleTestimonial(timestamp) {
     testimonial.style.transform = `translateX(${x_pos}px)`;
     animation_id = requestAnimationFrame(cycleTestimonial);
 }
-setInterval(() => { animation_id = requestAnimationFrame(cycleTestimonial); }, 5000);
+setInterval(() => {
+    if (!document.hidden) {
+        animation_id = requestAnimationFrame(cycleTestimonial);
+    }
+}, 5000);

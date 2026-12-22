@@ -95,4 +95,8 @@ function cycleTestimonial(timestamp: number) {
     animation_id = requestAnimationFrame(cycleTestimonial)
 }
 
-setInterval(() => {animation_id = requestAnimationFrame(cycleTestimonial);}, 5000);
+setInterval(() => {
+    if (!document.hidden) {
+        animation_id = requestAnimationFrame(cycleTestimonial);
+    }
+}, 5000);
