@@ -1,4 +1,5 @@
 "use strict";
+const testimonial = document.getElementById("testimonial");
 const content = document.getElementById("testimonial-content");
 const origination = document.getElementById("testimonial-origin");
 const testimonials = [
@@ -46,6 +47,10 @@ function getRandomInt(min, max) {
     max = Math.floor(max);
     return Math.floor(Math.random() * (max - min + 1)) + min;
 }
-const chosen_testimonial = testimonials[getRandomInt(0, testimonials.length - 1)];
-content.textContent = "\"" + chosen_testimonial.content + "\"";
-origination.textContent = `- Testimonial #${chosen_testimonial.id} (${chosen_testimonial.date})`;
+function cycleTestimonial() {
+    const chosen_testimonial = testimonials[getRandomInt(0, testimonials.length - 1)];
+    content.textContent = "\"" + chosen_testimonial.content + "\"";
+    origination.textContent = `- Testimonial #${chosen_testimonial.id} (${chosen_testimonial.date})`;
+    testimonial.style.transform = 'translateX(150px)';
+}
+cycleTestimonial();

@@ -1,3 +1,4 @@
+const testimonial = document.getElementById("testimonial") as HTMLDivElement
 const content = document.getElementById("testimonial-content") as HTMLParagraphElement
 const origination = document.getElementById("testimonial-origin") as HTMLParagraphElement
 
@@ -54,6 +55,12 @@ function getRandomInt(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-const chosen_testimonial = testimonials[getRandomInt(0, testimonials.length - 1)]
-content.textContent = "\"" + chosen_testimonial.content + "\"";
-origination.textContent = `- Testimonial #${chosen_testimonial.id} (${chosen_testimonial.date})`;
+function cycleTestimonial() {
+    const chosen_testimonial = testimonials[getRandomInt(0, testimonials.length - 1)]
+    content.textContent = "\"" + chosen_testimonial.content + "\"";
+    origination.textContent = `- Testimonial #${chosen_testimonial.id} (${chosen_testimonial.date})`;
+    testimonial.style.transform = 'translateX(150px)';
+
+}
+
+cycleTestimonial()
