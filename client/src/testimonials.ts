@@ -64,9 +64,11 @@ let left_side = true;
 let animation_start = 0;
 let opacity = 1;
 
-const chosen_testimonial = testimonials[getRandomInt(0, testimonials.length - 1)]
-content.textContent = "\"" + chosen_testimonial.content + "\"";
-origination.textContent = `- Testimonial #${chosen_testimonial.id} (${chosen_testimonial.date})`;
+function changeTestimonial() {
+    const chosen_testimonial = testimonials[getRandomInt(0, testimonials.length - 1)]
+    content.textContent = "\"" + chosen_testimonial.content + "\"";
+    origination.textContent = `- Testimonial #${chosen_testimonial.id} (${chosen_testimonial.date})`;
+}
 
 function cycleTestimonial(timestamp: number) {
     if (animation_start == 0) {
@@ -85,6 +87,7 @@ function cycleTestimonial(timestamp: number) {
     if (x_pos < (width * -0.3)) {
         left_side = false
         x_pos = elapsed + width
+        changeTestimonial()
     } else {
         if (left_side) {
             x_pos = elapsed * -1
@@ -100,6 +103,7 @@ function cycleTestimonial(timestamp: number) {
     animation_id = requestAnimationFrame(cycleTestimonial)
 }
 
+changeTestimonial();
 setInterval(() => {
     if (!document.hidden) {
         animation_id = requestAnimationFrame(cycleTestimonial);
