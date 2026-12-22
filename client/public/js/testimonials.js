@@ -1,16 +1,6 @@
 "use strict";
 const content = document.getElementById("testimonial-content");
 const origination = document.getElementById("testimonial-origin");
-function do_random(seed) {
-    return function () {
-        let t = (seed += 0x6d2b79f5);
-        t = Math.imul(t ^ (t >>> 15), t | 1);
-        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-}
-const todays_seed = Math.floor(Date.now() / 86400000);
-const daily_roll = do_random(todays_seed);
 const testimonials = [
     { id: 1, content: "you stalker", date: "2/27/2026" },
     { id: 2, content: "You're special", date: "3/27/2026" },
@@ -51,6 +41,11 @@ const testimonials = [
     { id: 37, content: "Hello? Hello, is this Nazeer? Excuse me, Nazeer? Hello? Are you on the phone with us? We have some important information...", date: "12/12/2026" },
     { id: 38, content: "You're expelled.", date: "12/12/2026" }
 ];
-const todays_testimonial = testimonials[Math.floor(daily_roll() * testimonials.length)];
-content.textContent = "\"" + todays_testimonial.content + "\"";
-origination.textContent = `- Testimonial #${todays_testimonial.id} (${todays_testimonial.date})`;
+function getRandomInt(min, max) {
+    min = Math.ceil(min);
+    max = Math.floor(max);
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+const chosen_testimonial = testimonials[getRandomInt(0, testimonials.length - 1)];
+content.textContent = "\"" + chosen_testimonial.content + "\"";
+origination.textContent = `- Testimonial #${chosen_testimonial.id} (${chosen_testimonial.date})`;
