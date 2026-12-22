@@ -53,6 +53,7 @@ let animation_id;
 let x_pos = -1;
 let left_side = true;
 let animation_start = 0;
+let opacity = 1;
 const chosen_testimonial = testimonials[getRandomInt(0, testimonials.length - 1)];
 content.textContent = "\"" + chosen_testimonial.content + "\"";
 origination.textContent = `- Testimonial #${chosen_testimonial.id} (${chosen_testimonial.date})`;
@@ -65,6 +66,7 @@ function cycleTestimonial(timestamp) {
         animation_start = 0;
         left_side = true;
         x_pos = -1;
+        opacity = 1;
         cancelAnimationFrame(animation_id);
         return;
     }
@@ -75,12 +77,16 @@ function cycleTestimonial(timestamp) {
     else {
         if (left_side) {
             x_pos = elapsed * -1;
+            opacity = opacity - 0.1;
+            console.log(opacity);
         }
         else {
             x_pos = elapsed * -1 + width;
+            opacity = opacity + 0.1;
         }
     }
     testimonial.style.transform = `translateX(${x_pos}px)`;
+    testimonial.style.opacity = opacity.toString();
     animation_id = requestAnimationFrame(cycleTestimonial);
 }
 setInterval(() => {
