@@ -1,0 +1,13 @@
+.builds-title {
+    font-size: 32px;
+    margin-bottom: auto;
+}
+
+.builds-link {
+    color: #444444;
+    font-size: 16px;
+    font-weight: 400;
+    margin: 0;
+    text-align: right;
+    text-decoration: underline;
+}
