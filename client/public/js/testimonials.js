@@ -61,7 +61,7 @@ function cycleTestimonial(timestamp) {
     const elapsed = timestamp - animation_start;
     if (x_pos < 0 && !left_side) {
         animation_start = 0;
-        left_side = false;
+        left_side = true;
         x_pos = -1;
         cancelAnimationFrame(animation_id);
         return;
