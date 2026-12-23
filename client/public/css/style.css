@@ -147,7 +147,7 @@ input::placeholder {
     text-align: center;
 }
 
-.accounts {
+#accounts {
     display: flex;
     flex-direction: row;
     align-items: center;

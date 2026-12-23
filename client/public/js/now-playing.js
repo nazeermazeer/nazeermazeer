@@ -38,7 +38,6 @@ async function setSpotify() {
     link.href = spotify.songUrl;
     const last_updated = new Date(spotify.updatedAt);
     const updated = new Date(last_updated.getTime() + 6000);
-    console.log(updated);
     setTimeout(setSpotify, updated.getTime() - Date.now());
 }
 const open_btn = document.getElementById("suggestions-open");
