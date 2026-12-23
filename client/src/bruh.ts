@@ -1,9 +1,5 @@
 const bruh = document.getElementById("bruh") as HTMLButtonElement
 bruh.addEventListener("click", () => {
-    toggleOverlay()
-})
-
-function toggleOverlay() {
     let existing = document.getElementById("html");
 
     if (existing) {
@@ -15,6 +11,7 @@ function toggleOverlay() {
 
     let overlay = document.createElement("div");
     const gif = document.createElement('img');
+    const audio = document.createElement('audio');
     overlay.id = "bruh";
     overlay.style.position = "fixed";
     overlay.style.top = "0";
@@ -33,6 +30,18 @@ function toggleOverlay() {
     gif.alt = 'rickroll';
     gif.width = 360;
 
+    audio.src = 'images/bruh.mp3'
+    audio.load()
+
     overlay.appendChild(gif)
+    overlay.appendChild(audio)
     document.body.appendChild(overlay);
+
+    audio.play().catch((err) => {
+      console.error('bruh:', err);
+    });
+})
+
+function toggleOverlay() {
+    
 }

@@ -1,9 +1,6 @@
 "use strict";
 const bruh = document.getElementById("bruh");
 bruh.addEventListener("click", () => {
-    toggleOverlay();
-});
-function toggleOverlay() {
     let existing = document.getElementById("html");
     if (existing) {
         existing.remove();
@@ -12,6 +9,7 @@ function toggleOverlay() {
     document.title = "ha";
     let overlay = document.createElement("div");
     const gif = document.createElement('img');
+    const audio = document.createElement('audio');
     overlay.id = "bruh";
     overlay.style.position = "fixed";
     overlay.style.top = "0";
@@ -28,6 +26,14 @@ function toggleOverlay() {
     gif.src = 'images/bruh_2_6.gif';
     gif.alt = 'rickroll';
     gif.width = 360;
+    audio.src = 'images/bruh.mp3';
+    audio.load();
     overlay.appendChild(gif);
+    overlay.appendChild(audio);
     document.body.appendChild(overlay);
+    audio.play().catch((err) => {
+        console.error('bruh:', err);
+    });
+});
+function toggleOverlay() {
 }
