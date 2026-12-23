@@ -147,10 +147,18 @@ input::placeholder {
     text-align: center;
 }
 
-.account {
+.accounts {
     display: flex;
     flex-direction: row;
     align-items: center;
+    gap: 10px;
+}
+
+.account {
+    display: flex;
+    align-items: center;
+    border: 10px solid white;
+    padding: 10px;
 }
 
 .acct-username {
