@@ -1,0 +1,119 @@
+#testimonial {
+    text-align: center;
+    height: 10rem;
+}
+
+#testimonial-content {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+#testimonial-origin {
+    color: #444444;
+    font-size: 16px;
+}
+
+.now-playing {
+    display: flex;
+    gap: 16px;
+    text-align: left;
+}
+
+.track-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.title-row {
+    align-items: baseline;
+    gap: 16px;
+}
+
+.spotify-track {
+    display: inline;
+}
+
+#spotify-activity {
+    margin-bottom: 10px;
+}
+
+#spotify-album, #suggestions-open {
+    color: #444444;
+    font-size: 24px;
+    font-weight: 400;
+    margin: 0;
+}
+
+#spotify-title {
+    margin: 0;
+}
+
+#spotify-artist {
+    font-size: 18px;
+    font-weight: 400;
+    margin: 0;
+}
+
+#spotify-recommend {
+    margin-left: auto;
+    margin-top: auto;
+    margin-bottom: 1px;
+}
+
+#suggestions-open {
+    margin-top: 10px;
+    font-size: 10px;
+    font-style: italic;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+#suggestions-dialog[open] {
+    background-color: #111111;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+}
+
+.suggestions-buttons {
+    margin-left: auto;
+    flex-direction: row;
+}
+
+#suggestions-close, input[type="submit"] {
+    border: none;
+    background-color: #111111;
+    color: #ffffff;
+    border: none;
+    margin-left: auto;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+#clock {
+    margin-top: 100px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.connections {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.account {
+    display: flex;
+    align-items: center;
+    border: 10px solid white;
+    padding: 10px;
+}
+
+.acct-username {
+    margin-left: 10px;
+    font-size: 18px;
+}
