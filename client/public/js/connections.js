@@ -7,10 +7,11 @@ function moveConnections(timestamp) {
     all_connections = accounts.querySelectorAll('div');
     current_x = timestamp - baseline_x;
     accounts.style.transform = `translateX(${current_x / 5 - 325}px)`;
+    all_connections[0].style.opacity = (current_x / 1000).toString();
+    all_connections[all_connections.length - 1].style.opacity = (1 - (current_x / 1000)).toString();
     requestAnimationFrame(moveConnections);
     if (current_x > (219.63 + 10) * 5) {
         baseline_x = timestamp;
-        console.log(all_connections);
         accounts.prepend(all_connections[all_connections.length - 1].cloneNode(true));
         accounts.lastElementChild?.remove();
     }
