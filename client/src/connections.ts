@@ -1,3 +1,9 @@
 const connections = document.getElementById("accounts") as HTMLDivElement
 
-connections.style.transform = `translateX(-99px)`;
+function moveConnections(timestamp: number) {
+    connections.style.transform = `translateX(${timestamp - 500}px)`;
+    requestAnimationFrame(moveConnections)
+
+}
+
+requestAnimationFrame(moveConnections)
