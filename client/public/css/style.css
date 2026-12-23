@@ -1,9 +1,13 @@
+html {
+    font-size: 100%;
+}
+
 body, footer {
     font-family: "Roboto Mono", monospace;
     font-optical-sizing: auto;
     font-weight: 400;
     font-style: normal;
-    font-size: 24px;
+    font-size: 1rem;
     color: #ffffff;
     background-color: #101010;
 
@@ -12,7 +16,7 @@ body, footer {
 }
 
 h1 {
-    font-size: 40px;
+    font-size: 3rem;
     text-align: center;
 }
 
@@ -45,13 +49,13 @@ input[type="text"] {
 }
 
 input::placeholder {
-    font-size: 20px;
+    font-size: 1rem;
 }
 
 footer {
     text-align: center;
     color: #444444;
-    font-size: 16px;
+    font-size: 0.75rem;
     text-decoration: underline;
 }
 
