@@ -147,11 +147,12 @@ input::placeholder {
     text-align: center;
 }
 
-#accounts {
+.connections {
     display: flex;
     flex-direction: row;
     align-items: center;
     gap: 10px;
+    margin-bottom: 10px;
 }
 
 .account {
