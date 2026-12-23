@@ -1,8 +1,10 @@
 "use strict";
-const connections = document.getElementById("accounts");
-connections.appendChild(connections.cloneNode(true));
+const accounts = document.getElementById("accounts");
+const all_connections = accounts.querySelectorAll('*');
+accounts.prepend(all_connections[0].cloneNode(true));
+accounts.lastElementChild?.remove();
 function moveConnections(timestamp) {
-    connections.style.transform = `translateX(${timestamp / 4 - 500}px)`;
+    accounts.style.transform = `translateX(${-500}px)`;
     requestAnimationFrame(moveConnections);
 }
 requestAnimationFrame(moveConnections);
