@@ -35,7 +35,7 @@ let all_connections_two;
 let current_x_two = 0;
 let baseline_x_two = 0;
 function moveConnectionTwo(timestamp: number) {
-    if (current_x_two > (224) * 10) {
+    if (current_x_two > (225) * 10) {
         const lastConnection = accounts_two.lastElementChild
 
         if (lastConnection) {
