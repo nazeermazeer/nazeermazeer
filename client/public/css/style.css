@@ -20,6 +20,14 @@ h1 {
     text-align: center;
 }
 
+h3 {
+    font-size: 1.5rem;
+}
+
+small {
+    font-size: 0.75rem;
+}
+
 a {
     color: inherit;
     text-decoration: none;
