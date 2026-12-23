@@ -4,7 +4,7 @@ let all_connections;
 let current_x = 0;
 let baseline_x = 0;
 function moveConnections(timestamp) {
-    if (current_x > (220 + 10) * 5) {
+    if (current_x > (224) * 5) {
         const lastConnection = accounts.lastElementChild;
         if (lastConnection) {
             accounts.prepend(lastConnection);
