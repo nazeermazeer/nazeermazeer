@@ -159,7 +159,6 @@ input::placeholder {
     align-items: center;
     border: 10px solid white;
     padding: 10px;
-    width: 500px;
 }
 
 .acct-username {
