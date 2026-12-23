@@ -1,12 +1,18 @@
 const accounts = document.getElementById("accounts") as HTMLDivElement
 const all_connections = accounts.querySelectorAll('*')
-accounts.prepend(all_connections[0].cloneNode(true))
-accounts.lastElementChild?.remove()
 
-
+let current_x = 0;
+let baseline_x = 0;
 function moveConnections(timestamp: number) {
-    accounts.style.transform = `translateX(${-500}px)`;
+    current_x = timestamp - baseline_x
+    accounts.style.transform = `translateX(${current_x / 5 - 325}px)`;
     requestAnimationFrame(moveConnections)
+
+    if (current_x > 100) {
+        baseline_x = timestamp
+        accounts.prepend(all_connections[0].cloneNode(true))
+        accounts.lastElementChild?.remove()
+    }
 
 }
 
