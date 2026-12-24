@@ -49,7 +49,8 @@ const testimonials: testimonial[] = [
     {id: 35, content: "@Nazeer Mazeer @Nazeer Mazeer your back??", date: "12/6/2026"},
     {id: 36, content: "Imma jump Nazeer", date: "12/6/2026"},
     {id: 37, content: "Hello? Hello, is this Nazeer? Excuse me, Nazeer? Hello? Are you on the phone with us? We have some important information...", date:"12/12/2026"},
-    {id: 38, content: "You're expelled.", date: "12/12/2026"}
+    {id: 38, content: "You're expelled.", date: "12/12/2026"},
+    {id: 39, content: "Culpa et id quis est do duis. Labore pariatur nulla ex culpa anim ipsum elit minim excepteur laboris. Non occaecat laboris et duis. Id eiusmod incididunt enim adipisicing velit id. Laborum irure veniam mollit excepteur mollit velit.", date:"12/23/2026"}
 ]
 
 function getRandomInt(min: number, max: number): number {
