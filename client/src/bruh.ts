@@ -26,11 +26,11 @@ bruh.addEventListener("click", () => {
     overlay.style.fontSize = "48px";
     overlay.style.zIndex = "999999";
 
-    gif.src = 'images/bruh_2_6.gif';
+    gif.src = 'assets/images/bruh_2_6.gif';
     gif.alt = 'rickroll';
     gif.width = 360;
 
-    audio.src = 'images/bruh.mp3'
+    audio.src = 'assets/media/bruh.mp3'
     audio.load()
 
     overlay.appendChild(gif)
